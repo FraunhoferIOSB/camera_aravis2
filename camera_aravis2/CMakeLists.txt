@@ -75,7 +75,7 @@ set(LIBRARIES
   ${image_transport_TARGETS}
   ${rclcpp_TARGETS}
   ${rclcpp_components_TARGETS}
-  ${YAML_CPP_LIBRARY_DIRS}
+  yaml-cpp::yaml-cpp
 )
 
 add_library(${LIBRARY_NAME} SHARED
