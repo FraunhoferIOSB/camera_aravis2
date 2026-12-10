@@ -61,6 +61,12 @@ endif()
 
 set(LIBRARY_NAME ${PROJECT_NAME}_core)
 
+if(TARGET yaml-cpp::yaml-cpp)
+  set(YAML_CPP_TARGET yaml-cpp::yaml-cpp)
+else()
+  set(YAML_CPP_TARGET yaml-cpp)
+endif()
+
 set(LIBRARIES
   ${ARAVIS_LIBRARIES}
   glib-2.0
@@ -75,7 +81,7 @@ set(LIBRARIES
   ${image_transport_TARGETS}
   ${rclcpp_TARGETS}
   ${rclcpp_components_TARGETS}
-  ${YAML_CPP_LIBRARY_DIRS}
+  ${YAML_CPP_TARGET}
 )
 
 add_library(${LIBRARY_NAME} SHARED
